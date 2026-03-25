@@ -1,0 +1,212 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+.input_block {
+    display: flex;
+    flex-direction: row;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+    padding-right: 20px;
+}
+#create_task {
+    padding: 25px 0 0 35px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+}
+#add_button {
+    display: flex;
+    width: 85px;
+    height: 35px;
+    border-radius: 8px;
+    background-color: #00AE1C;
+    color: white;
+    text-align: center;
+    outline: none;
+    border: 0;
+    margin: auto 0;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    padding-left: 20px;
+    box-sizing: border-box;
+    cursor: pointer;
+    &::after {
+        content: "";
+        width: 16px;
+        height: 16px;
+        display: flex;
+        background-image: url(../picture/plus.svg);
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center;
+        position: absolute;
+        left: 16px;
+    }
+}
+
+
+.wrapper {
+    padding-top: 100px;
+    display: flex;
+    width: 700px;
+    min-height: 800px;
+    height: auto;
+    margin: auto;
+    flex-direction: column;
+}
+
+.tasks {
+    display: flex;
+    width: 95%;
+    margin: 0 auto;
+    flex-direction: column;
+    max-height: 650px;
+    overflow-y: auto;   
+}
+
+.task {
+    display: flex;
+    width: 100%;
+    min-height: fit-content;
+    height: auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    position: relative;
+    flex-direction: row;
+    overflow: hidden;
+    margin: 0 auto 15px;
+    border: 1px solid #DEDFE5;
+    .tools {
+        transform: translate(0, -250%);
+        transition: transform .5s ease-in-out;
+
+        .edit,
+        .delete,
+        .save {
+            display: flex;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .edit {
+            background-image: url(../picture/pencil.svg);
+        }
+
+        .delete {
+            margin-left: auto;
+            background-image: url(../picture/garbage.svg);
+        }
+
+        .save {
+            background-image: url(../picture/check_mark.svg);
+        }
+    }
+}
+.status_block {
+    display: flex;
+    margin-right: 18px;
+    input[type="checkbox"] {
+        display: flex;
+        margin: 0 auto 0 0;
+    }
+}
+
+.description_block {
+    display: flex;
+    width: 100%;
+    border-left: 1px solid #DEDFE5;
+    padding-left: 20px;
+    padding-right: 80px;
+}
+p, textarea {
+    font-family: 'Arial';
+    font-weight: 400;
+    outline: none;
+    border: none;
+    font-size: 15px;
+    resize: none;
+    width: 100%;
+    overflow: hidden;
+    word-break: break-word;
+}
+@keyframes tools_active {
+    0% {
+        transform: translate(0, -250%);
+    }
+    100% {        
+        transform: translate(0, 0);
+    }
+}
+@keyframes tools_hidden {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {        
+        transform: translate(0, -250%);
+    }
+}
+
+.task:hover {
+    background-color: #EFEFEF;
+    .tools {
+        transform: translate(0, 0);
+        animation: tools_active .5s ease-out;
+    }    
+
+    .description_block {
+        p, textarea {
+            background-color: #EFEFEF;
+        }
+    }
+} 
+.tools {
+    display: flex;
+    justify-content: space-between;
+    width: 50px;
+    height: 16px;
+    position: absolute;
+    right: 0;
+    margin-right: 20px;
+}
+
+.task:has(input:checked) .description_block p {
+    text-decoration: line-through;
+}
+.task:has(input:checked) .tools .edit {
+    display: none;
+}
+
+#delete_all_button {
+    display: flex;
+    border: 1px solid #DEDFE5;
+    border-radius: 8px;
+    outline: none;
+    color: #323749;
+    justify-content: center;
+    align-items: center;
+    width: 300px;
+    height: 35px;
+    background-color: white;
+    margin: 35px auto 0;
+    cursor: pointer;
+    &:before {
+        content: '';
+        display: flex;
+        width: 16px;
+        height: 16px;        
+        background-image: url(../picture/garbage.svg);
+    }
+}
